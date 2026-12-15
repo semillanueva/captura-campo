@@ -1,0 +1,48 @@
+/* Estilos básicos pensados para celular: botones grandes y alto contraste para el sol. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f1; color: #1d2a1f; font-size: 17px; }
+button { font-size: 1rem; padding: 0.8rem 1.2rem; border: 0; border-radius: 10px; background: #2f6b3a; color: #fff; }
+button:disabled { opacity: 0.6; }
+button.secundario { background: #e1e7dc; color: #1d2a1f; }
+input { width: 100%; font-size: 1.1rem; padding: 0.7rem; border: 1px solid #b9c4b4; border-radius: 8px; margin-top: 0.3rem; }
+label { display: block; margin-bottom: 1rem; }
+.centro { padding: 2rem; text-align: center; }
+.tarjeta { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.login { max-width: 380px; margin: 3rem auto; }
+.login button { width: 100%; }
+.error { color: #b3261e; }
+.pagina { padding: 1rem; max-width: 700px; margin: 0 auto; }
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.lista { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+.lista li { display: flex; flex-direction: column; gap: 0.2rem; }
+
+/* Parte 3: estado, estudio y captura */
+.tocable { cursor: pointer; }
+.estado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
+          padding: 0.5rem 0.8rem; border-radius: 10px; margin: 0.8rem 0; font-size: 0.9rem; }
+.estado.ok { background: #e3f1dd; }
+.estado.sin-senal { background: #fde9c8; }
+button.chico { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+.selector { margin: 0.8rem 0; }
+.casilla { display: flex; align-items: center; gap: 0.6rem; margin: 0.6rem 0; }
+.casilla input { width: 1.4rem; height: 1.4rem; margin: 0; }
+.fila-parcela { position: relative; }
+.fila-parcela .avance { position: absolute; right: 1rem; top: 1rem; font-weight: bold; }
+.fila-parcela.completa { background: #e3f1dd; }
+.encabezado-parcela h2 { margin: 0 0 0.3rem; }
+.campo { margin-top: 0.8rem; }
+.opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.opciones button { min-width: 3.2rem; }
+.botones-pie { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 0.5rem; margin: 1.2rem 0 2rem; }
+.botones-pie button { padding: 0.9rem 0.4rem; }
+.ok-texto { color: #2f6b3a; }
+
+/* Parte 4: fotos y notas */
+.miniaturas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+.miniatura { width: 76px; height: 76px; object-fit: cover; border-radius: 8px; }
+.miniatura.subida { display: flex; align-items: center; justify-content: center; background: #e3f1dd; font-size: 0.8rem; }
+.boton-foto { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin: 0;
+              border-radius: 8px; background: #e1e7dc; cursor: pointer; }
+textarea { width: 100%; font: inherit; padding: 0.6rem; border: 1px solid #b9c4b4; border-radius: 8px; margin: 0.4rem 0; }
+.nota { margin: 0.4rem 0; padding: 0.4rem 0.6rem; background: #f4f6f1; border-radius: 8px; }
+.resumen-bms p { margin: 0.6rem 0 0; }
