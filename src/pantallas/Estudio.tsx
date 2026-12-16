@@ -6,7 +6,7 @@
 //   5. Botón Enviar a BMS.
 import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { db, type EstudioDescargado } from "../local";
+import { db, esVariableFoto, type EstudioDescargado } from "../local";
 import { descargarEstudio } from "../sincronizar";
 import { valoresActuales } from "../valores";
 import BarraEstado from "./BarraEstado";
@@ -61,7 +61,8 @@ export default function Estudio({ estudio, onVolver }: { estudio: EstudioResumen
     );
   }
 
-  const variablesHoy = local.variables.filter((v) => varsHoy.includes(v.variable_name));
+  const variablesHoy = local.variables.filter((v) => !esVariableFoto(v) &&
+varsHoy.includes(v.variable_name));
 
   if (abierta !== null) {
     return (
@@ -130,7 +131,7 @@ function SelectorVariables({ estudio, elegidas, abierto, onCambiar, onAbrir }: {
         <span>{abierto ? "▲" : "▼"}</span>
       </div>
       {!elegidas.length && <small>Marca qué variables vas a capturar.</small>}
-      {abierto && estudio.variables.map((v) => (
+      {abierto && estudio.variables.filter((v) =>  !esVariableFoto(v)).map(v) => (
         <label key={v.variable_name} className="casilla">
           <input type="checkbox" checked={elegidas.includes(v.variable_name)}
             onChange={(e) => onCambiar(e.target.checked
