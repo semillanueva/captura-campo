@@ -109,7 +109,7 @@ async function subirFotos(): Promise<number> {
     }
     const { error } = await supabase.from("fotos").insert({
       id: f.id, obs_unit_id: f.obs_unit_id, bucket: BUCKET_FOTOS, storage_path: ruta,
-      ancho: f.ancho, alto: f.alto, tamano_bytes: f.tamano_bytes,
+      ancho: f.ancho, alto: f.alto, tamano_bytes: f.tamano_bytes, variable_name: f.variable_name ?? null,
       device_id: f.device_id, client_captured_at: f.client_captured_at,
     });
     if (yaExiste(error)) {
