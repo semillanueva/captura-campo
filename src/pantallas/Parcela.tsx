@@ -4,7 +4,7 @@
 //   - se guardan primero en el teléfono (capturas pendientes)
 //   - se intenta subir de inmediato; si no hay señal, se suben después solas
 import { useEffect, useState } from "react";
-import { db, deviceId, esCategorica, esNumerica, type Captura, type EstudioDescargado, type Variable } from "../local";
+import { db, deviceId, esCategorica, esNumerica, esVariableFoto, type Captura, type EstudioDescargado, type Variable } from "../local";
 import { subirPendientes } from "../sincronizar";
 import type { ValorVigente } from "../valores";
 import FotosYNotas from "./FotosYNotas";
@@ -113,7 +113,8 @@ export default function Parcela({ estudio, posicion, variables, valores, onIr, o
         );
       })}
 
-      <FotosYNotas study_dbid={estudio.study_dbid} obs_unit_id={p.obs_unit_id} />
+      <FotosYNotas study_dbid={estudio.study_dbid} obs_unit_id={p.obs_unit_id}
+        variablesFoto={estudio.variables.filter(esVariableFoto)} />
 
       {aviso && <p className={aviso.startsWith("Guardado") || aviso === "Sin cambios" ? "ok-texto" : "error"}>{aviso}</p>}
 
