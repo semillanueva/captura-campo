@@ -65,6 +65,7 @@ export type Foto = {
   ancho: number;
   alto: number;
   tamano_bytes: number;
+  variable_name?: string | null; // variable de foto elegida (null = foto general de la parcela)
   device_id: string;
   client_captured_at: string;
   estado: "pendiente" | "subida";
@@ -100,4 +101,6 @@ export function deviceId(): string {
 }
 
 export const esCategorica = (v: Variable) => !!v.categories?.length || /categ/i.test(v.data_type ?? "");
+// Regla acordada con BMS: si el nombre lleva "foto" (sin importar mayúsculas), es variable de foto
+export const esVariableFoto = (v: Variable) => /foto/i.test(v.variable_name);
 export const esNumerica = (v: Variable) => /numer/i.test(v.data_type ?? "");
