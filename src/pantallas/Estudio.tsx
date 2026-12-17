@@ -131,7 +131,7 @@ function SelectorVariables({ estudio, elegidas, abierto, onCambiar, onAbrir }: {
         <span>{abierto ? "▲" : "▼"}</span>
       </div>
       {!elegidas.length && <small>Marca qué variables vas a capturar.</small>}
-      {abierto && estudio.variables.filter((v) =>  !esVariableFoto(v)).map(v) => (
+      {abierto && estudio.variables.filter((v) =>  !esVariableFoto(v)).map((v) => (
         <label key={v.variable_name} className="casilla">
           <input type="checkbox" checked={elegidas.includes(v.variable_name)}
             onChange={(e) => onCambiar(e.target.checked
