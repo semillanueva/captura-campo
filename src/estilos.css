@@ -43,6 +43,6 @@ button.chico { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
 .miniatura.subida { display: flex; align-items: center; justify-content: center; background: #e3f1dd; font-size: 0.8rem; }
 .boton-foto { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin: 0;
               border-radius: 8px; background: #e1e7dc; cursor: pointer; }
-textarea { width: 100%; font: inherit; padding: 0.6rem; border: 1px solid #b9c4b4; border-radius: 8px; margin: 0.4rem 0; }
+textarea, .camposelect { width: 100%; font: inherit; padding: 0.6rem; border: 1px solid #b9c4b4; border-radius: 8px; margin: 0.4rem 0; }
 .nota { margin: 0.4rem 0; padding: 0.4rem 0.6rem; background: #f4f6f1; border-radius: 8px; }
 .resumen-bms p { margin: 0.6rem 0 0; }
