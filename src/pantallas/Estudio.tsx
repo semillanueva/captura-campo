@@ -65,7 +65,6 @@ export default function Estudio({ estudio, onVolver }: { estudio: EstudioResumen
   }
 
 const variablesHoy = local.variables.filter((v) => varsHoy.includes(v.variable_name));
-varsHoy.includes(v.variable_name));
 
   if (abierta !== null) {
     return (
