@@ -120,7 +120,6 @@ export default function Parcela({ estudio, posicion, variables, valores, onIr, o
       })}
 
       <FotosYNotas study_dbid={estudio.study_dbid} obs_unit_id={p.obs_unit_id} />
-        variablesFoto={estudio.variables.filter(esVariableFoto)} />
 
       {aviso && <p className={aviso.startsWith("Guardado") || aviso === "Sin cambios" ? "ok-texto" : "error"}>{aviso}</p>}
 
