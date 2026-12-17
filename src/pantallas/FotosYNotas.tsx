@@ -81,7 +81,7 @@ export default function FotosYNotas({ study_dbid, obs_unit_id, variablesFoto = [
 }
 
 // Muestra la foto mientras está en el teléfono; una vez subida, solo un ✓.
-function Miniatura({ imagen, subida }: { imagen: Blob | null; subida: boolean }) {
+export function Miniatura({ imagen, subida }: { imagen: Blob | null; subida: boolean }) {
   const url = useMemo(() => (imagen ? URL.createObjectURL(imagen) : null), [imagen]);
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
   if (!url) return <div className="miniatura subida">✓ subida</div>;
