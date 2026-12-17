@@ -7,7 +7,7 @@ import { db } from "../local";
 import { subirPendientes } from "../sincronizar";
 
 type Resumen = {
-  creados: number; corregidos: number; iguales: number; respetados_bms: number;
+  creados: number; corregidos: number; iguales: number; respetados_bms: number; fotos_enviadas?: number;
   pendientes: number; errores: { obs_unit_id?: string; variable?: string; mensaje: string }[];
 };
 
@@ -42,7 +42,7 @@ export default function EnviarBms({ study_dbid }: { study_dbid: number }) {
         if (!data) throw new Error("La función no devolvió respuesta");
         total = total
           ? { ...data, creados: total.creados + data.creados, corregidos: total.corregidos + data.corregidos,
-              iguales: data.iguales, respetados_bms: data.respetados_bms, errores: [...total.errores, ...data.errores] }
+              iguales: data.iguales, respetados_bms: data.respetados_bms, fotos_enviadas: (total.fotos_enviadas ?? 0), errores: [...total.errores, ...data.errores] }
           : data;
         if (!data.pendientes) break;
       }
@@ -65,6 +65,7 @@ export default function EnviarBms({ study_dbid }: { study_dbid: number }) {
           <p>
             Nuevos: <b>{resumen.creados}</b> · Corregidos: <b>{resumen.corregidos}</b> · Ya iguales: <b>{resumen.iguales}</b>
             {resumen.respetados_bms > 0 && <> · Respetados (cambiados en BMS): <b>{resumen.respetados_bms}</b></>}
+            {(resumen.fotos_enviadas ?? 0) > 0 && <> · Fotos: <b> {resumen.fotos_enviadas}</b></>
           </p>
           {resumen.pendientes > 0 && <p className="error">Quedaron {resumen.pendientes} sin enviar. Vuelve a presionar.</p>}
           {resumen.errores.length > 0 && (
