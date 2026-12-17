@@ -51,7 +51,7 @@ export default function Estudio({ estudio, onVolver }: { estudio: EstudioResumen
   }, [local === undefined]);
 
   const valores = useMemo(() => valoresActuales(local?.valores ?? [], capturas), [local, capturas]);
-  const conFoto = useMemo(() => new Set(fotos.map((f) => `${f.obs_unit_id}|${f.varible_name}`)), [fotos]);
+  const conFoto = useMemo(() => new Set(fotos.map((f) => `${f.obs_unit_id}|${f.variable_name}`)), [fotos]);
 
   if (local === undefined) return <p className="centro">Cargando…</p>;
   if (!local) {
@@ -102,7 +102,7 @@ const variablesHoy = local.variables.filter((v) => varsHoy.includes(v.variable_n
       <input inputMode="numeric" placeholder="Buscar parcela (plot_no)…" value={buscar} onChange={(e) => setBuscar(e.target.value)} />
       <ul className="lista">
         {parcelas.map((p) => {
-          const hechas = variableHoy.filter((v) => 
+          const hechas = variablesHoy.filter((v) => 
             { const k = `${p.obs_unit_id}|${v.variable_name}`;
               return valores.has(k) || conFoto.has(k);
           }).length;
