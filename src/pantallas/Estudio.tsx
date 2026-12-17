@@ -19,6 +19,8 @@ export default function Estudio({ estudio, onVolver }: { estudio: EstudioResumen
   // undefined = todavía leyendo; null = no está en el teléfono
   const local = useLiveQuery(async () => (await db.estudios.get(id)) ?? null, [id]);
   const capturas = useLiveQuery(() => db.capturas.where("study_dbid").equals(id).toArray(), [id]) ?? [];
+  // Fotos con variable tomadas en este télefono, para contar el avance de las variables de foto
+  const fotos = useLiveQuery(() => db.fotos.filter((f) => f.study_dbid === id && !!f.variable_name).toArray(), [id]) ?? [];
   const [descargando, setDescargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [buscar, setBuscar] = useState("");
@@ -49,6 +51,7 @@ export default function Estudio({ estudio, onVolver }: { estudio: EstudioResumen
   }, [local === undefined]);
 
   const valores = useMemo(() => valoresActuales(local?.valores ?? [], capturas), [local, capturas]);
+  const conFoto = useMemo(() => new Set(fotos.map((f) => `${f.obs_unit_id}|${f.varible_name}`)), [fotos]);
 
   if (local === undefined) return <p className="centro">Cargando…</p>;
   if (!local) {
@@ -61,7 +64,7 @@ export default function Estudio({ estudio, onVolver }: { estudio: EstudioResumen
     );
   }
 
-  const variablesHoy = local.variables.filter((v) => !esVariableFoto(v) &&
+  const variablesHoy = local.variables.filter((v) => varHoy.includes(v.variable_name));
 varsHoy.includes(v.variable_name));
 
   if (abierta !== null) {
@@ -100,7 +103,10 @@ varsHoy.includes(v.variable_name));
       <input inputMode="numeric" placeholder="Buscar parcela (plot_no)…" value={buscar} onChange={(e) => setBuscar(e.target.value)} />
       <ul className="lista">
         {parcelas.map((p) => {
-          const hechas = variablesHoy.filter((v) => valores.has(`${p.obs_unit_id}|${v.variable_name}`)).length;
+          const hechas = variableHoy.filter((v) => 
+            { const k = `${p.obs_unit_id}|${v.variable_name}`;
+              return valores.has(k) || conFoto.has(k);
+          }).length;
           const completa = variablesHoy.length > 0 && hechas === variablesHoy.length;
           return (
             <li key={p.obs_unit_id} className={`tarjeta tocable fila-parcela ${completa ? "completa" : ""}`}
@@ -131,13 +137,13 @@ function SelectorVariables({ estudio, elegidas, abierto, onCambiar, onAbrir }: {
         <span>{abierto ? "▲" : "▼"}</span>
       </div>
       {!elegidas.length && <small>Marca qué variables vas a capturar.</small>}
-      {abierto && estudio.variables.filter((v) =>  !esVariableFoto(v)).map((v) => (
+      {abierto && estudio.variables.map((v) => (
         <label key={v.variable_name} className="casilla">
           <input type="checkbox" checked={elegidas.includes(v.variable_name)}
             onChange={(e) => onCambiar(e.target.checked
               ? [...elegidas, v.variable_name]
               : elegidas.filter((x) => x !== v.variable_name))} />
-          {v.variable_name}
+          {esVariableFoto(v) ? `📷 ${v.variable_name}` : v.variable_name}
         </label>
       ))}
     </div>
