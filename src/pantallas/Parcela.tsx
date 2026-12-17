@@ -8,6 +8,7 @@ import { db, deviceId, esCategorica, esNumerica, esVariableFoto, type Captura, t
 import { subirPendientes } from "../sincronizar";
 import type { ValorVigente } from "../valores";
 import FotosYNotas from "./FotosYNotas";
+import FotoVariable from "./FotoVariable";
 
 type Props = {
   estudio: EstudioDescargado;
@@ -88,6 +89,11 @@ export default function Parcela({ estudio, posicion, variables, valores, onIr, o
       </div>
 
       {variables.map((v) => {
+        // Variable de foto: botón de cámara en lugar de caja para escribir
+        if (esVariableFoto(v)) {
+          return <FotoVariable key={v.variable_name} study_dbid={estudio.study_dbid} obs_unit_id={p.obs_unit_id} variable={v} />;
+        }
+          
         const vigente = actual(v);
         const valor = borrador[v.variable_name] ?? "";
         return (
@@ -113,7 +119,7 @@ export default function Parcela({ estudio, posicion, variables, valores, onIr, o
         );
       })}
 
-      <FotosYNotas study_dbid={estudio.study_dbid} obs_unit_id={p.obs_unit_id}
+      <FotosYNotas study_dbid={estudio.study_dbid} obs_unit_id={p.obs_unit_id} />
         variablesFoto={estudio.variables.filter(esVariableFoto)} />
 
       {aviso && <p className={aviso.startsWith("Guardado") || aviso === "Sin cambios" ? "ok-texto" : "error"}>{aviso}</p>}
