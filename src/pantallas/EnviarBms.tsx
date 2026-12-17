@@ -62,10 +62,10 @@ export default function EnviarBms({ study_dbid }: { study_dbid: number }) {
       {error && <p className="error">{error}</p>}
       {resumen && (
         <div className="resumen-bms">
-          <p>
+         <p>
             Nuevos: <b>{resumen.creados}</b> · Corregidos: <b>{resumen.corregidos}</b> · Ya iguales: <b>{resumen.iguales}</b>
             {resumen.respetados_bms > 0 && <> · Respetados (cambiados en BMS): <b>{resumen.respetados_bms}</b></>}
-            {(resumen.fotos_enviadas ?? 0) > 0 && <> · Fotos: <b> {resumen.fotos_enviadas}</b></>
+            {(resumen.fotos_enviadas ?? 0) > 0 && <> · Fotos: <b>{resumen.fotos_enviadas}</b></>}
           </p>
           {resumen.pendientes > 0 && <p className="error">Quedaron {resumen.pendientes} sin enviar. Vuelve a presionar.</p>}
           {resumen.errores.length > 0 && (
