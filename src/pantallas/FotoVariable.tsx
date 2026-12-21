@@ -1,12 +1,11 @@
 // Una variable de FOTO dentro de la parcela (por ejemplo Foto_4_MZ).
 // En lugar de una caja para escribir, muestra un botón de cámara.
 // Cada foto queda guardada con el nombre de la variable, y así llega a BMS.
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, deviceId, type Variable } from "../local";
 import { comprimirFoto } from "../fotos";
 import { subirPendientes } from "../sincronizar";
-import { Miniatura } from "./FotosYNotas";
 
 export default function FotoVariable({ study_dbid, obs_unit_id, variable }:
   { study_dbid: number; obs_unit_id: string; variable: Variable }) {
@@ -40,7 +39,7 @@ export default function FotoVariable({ study_dbid, obs_unit_id, variable }:
 
   return (
     <div className="tarjeta campo">
-      <div className="barra">
+      <div className="titulo">
         <strong>📷 {variable.variable_name}</strong>
         <small>{fotos.length ? `${fotos.length} foto(s)` : "sin foto"}</small>
       </div>
@@ -57,4 +56,11 @@ export default function FotoVariable({ study_dbid, obs_unit_id, variable }:
   );
 }
 
+// Muestra la foto mientras está en el teléfono; una vez subida, solo un ✓.
+export function  Miniatura({ imagen, subdia }: { imagen: Blob | null; subida: boolean}) {
+  const url = useMemo(() => (imagen ? URL.createObjectURL(imagen) : null), [imagen]);
+  useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
+  if (!url) return <div className="miniatura subida">✓ Subida</div>;
+  return <img className="miniatura" src={url} alt="foto de la parcela" style={{ opacity: subida ? 1 : 0.7 }} />; 
+}
     
