@@ -152,7 +152,7 @@ export default function Parcela({ estudio, posicion, variables: todas, valores, 
             {todas.map((v) => (
               <button key={v.variable_name} role="tab" className={`chip ${foco === v.variable_name ? "activo" : ""}`}
                 aria-selected={foco === v.variable_name} onClick={() => setFoco(v.variable_name)}>{v.variable_name}</button>
-            })}
+            ))}
           </div>
         )}
       {variables.map((v) => {
