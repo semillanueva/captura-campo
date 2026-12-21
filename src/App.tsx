@@ -81,4 +81,3 @@ export default function App() {
   if (verEstudios) return <Inicio onVolver={() => setVerEstudios(false)} onAbrir={abrir} />;
   return <Portada perfil={perfil} sol={sol} onSol={setSol} onSalir={salir} onEstudios={() => setVerEstudios(true)} onAbrir={abrir} />;
 }
-
