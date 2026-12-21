@@ -51,7 +51,7 @@ export default function Parcela({ estudio, posicion, variables: todas, valores, 
     const m = new Map<string, number>();
     for (const v of variables) {
       if (!esNumerica(v) || esCategorica(v)) continue;
-      const lista = estudio.parcelas.map((x) => numero(actual(v, x.obs_unit_id)?.value ?? "")).filter((n) => !isNan(n) && n > 0).sort((a, b) => a - b);
+      const lista = estudio.parcelas.map((x) => numero(actual(v, x.obs_unit_id)?.value ?? "")).filter((n) => !isNaN(n) && n > 0).sort((a, b) => a - b);
       if (lista.length >= 3) m.set(v.variable_name, lista[Math.floor(lista.length / 2)]);
     }
     return m;
@@ -59,10 +59,10 @@ export default function Parcela({ estudio, posicion, variables: todas, valores, 
   }, [variables, valores]);
 
   // ¿El valor escrito es muy distinto al resto del estudio? (más del triple o menos de un tercio)
-  const raro = (v: Varibale, texto: string) => {
+  const raro = (v: Variable, texto: string) => {
     const med = medianas.get(v.variable_name);
     const n = numero(texto);
-    return !!texto.trim() && med !== undefined && !isNan(n) && (n > med * 3 || n < med / 3);
+    return !!texto.trim() && med !== undefined && !isNaN(n) && (n > med * 3 || n < med / 3);
   };
 
   // Al cambiar de parcela, el borrador arranca con los valores actuales
@@ -78,7 +78,7 @@ export default function Parcela({ estudio, posicion, variables: todas, valores, 
   useEffect(() => () => window.clearTimeout(reloj.current), []);
 
   function avisar(texto: string) {
-    setTodas(texto);
+    setToast(texto);
     window.clearTimeout(reloj.current);
     reloj.current = window.setTimeout(() => setToast(null), 2000);
   }
@@ -149,7 +149,7 @@ export default function Parcela({ estudio, posicion, variables: todas, valores, 
         {todas.length > 1 && (
           <div className="chips" role="tablist" aria-label="Qué capturar">
             <button role="tab" className={`chip ${!enFoco ? "activo" : ""}`} aria-selected={!enFoco} onClick={() => setFoco("todas")}>Todas</button>
-            {todas.map((v) => {
+            {todas.map((v) => (
               <button key={v.variable_name} role="tab" className={`chip ${foco === v.variable_name ? "activo" : ""}`}
                 aria-selected={foco === v.variable_name} onClick={() => setFoco(v.variable_name)}>{v.variable_name}</button>
             })}
