@@ -119,7 +119,7 @@ export default function Parcela({ estudio, posicion, variables: todas, valores, 
     if (nuevas.length) {
       await db.capturas.bulkAdd(nuevas);
       void subirPendientes(); // no se espera: si no hay señal, queda en cola
-      navigator.vibrate?.(60): // vibración corta (en Android)
+      navigator.vibrate?.(60); // vibración corta (en Android)
     }
     avisar(nuevas.length ? '✓ Guardado (${nuevas.length})' : "Sin cambios");
     if (siguiente && sigPendiente !== null) onIr(sigPendiente);
@@ -205,7 +205,7 @@ export default function Parcela({ estudio, posicion, variables: todas, valores, 
         <button className="secundario" onClick={() => void guardar(false)}>Guardar</button>
         <button className="doble" onClick={() => void guardar(true)} disabled={sigPendiente === null}>
           <span>{pendientes.some((i) => i > posicion) ? "Sig. pendiente ›" : "Siguiente ›"}</span>
-          {sigPendiente = !== null && <small>Parcela {estudio.parcelas[sigPendiente].plot_no}</small>}
+          {sigPendiente !== null && <small>Parcela {estudio.parcelas[sigPendiente].plot_no}</small>}
         </button>
       </nav>
     </div>
