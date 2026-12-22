@@ -5,6 +5,7 @@ import { useState } from "react";
 import { supabase } from "../supabase";
 import { db } from "../local";
 import { subirPendientes } from "../sincronizar";
+import { useEnLinea } from "../enLinea";
 
 type Resumen = {
   creados: number; corregidos: number; iguales: number; respetados_bms: number; fotos_enviadas?: number;
@@ -12,6 +13,7 @@ type Resumen = {
 };
 
 export default function EnviarBms({ study_dbid }: { study_dbid: number }) {
+  const enLinea = useEnLinea();
   const [enviando, setEnviando] = useState(false);
   const [resumen, setResumen] = useState<Resumen | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -42,7 +44,8 @@ export default function EnviarBms({ study_dbid }: { study_dbid: number }) {
         if (!data) throw new Error("La función no devolvió respuesta");
         total = total
           ? { ...data, creados: total.creados + data.creados, corregidos: total.corregidos + data.corregidos,
-              iguales: data.iguales, respetados_bms: data.respetados_bms, fotos_enviadas: (total.fotos_enviadas ?? 0), errores: [...total.errores, ...data.errores] }
+              iguales: data.iguales, respetados_bms: data.respetados_bms, 
+              fotos_enviadas: (total.fotos_enviadas ?? 0) + (data.fotos_enviadas ?? 0), errores: [...total.errores, ...data.errores] }
           : data;
         if (!data.pendientes) break;
       }
@@ -55,27 +58,34 @@ export default function EnviarBms({ study_dbid }: { study_dbid: number }) {
 
   return (
     <div className="tarjeta selector">
-      <button onClick={() => void enviar()} disabled={enviando || !navigator.onLine} style={{ width: "100%" }}>
-        {enviando ? "Enviando a BMS…" : "Enviar a BMS"}
+      <div className="barra">
+        <span>
+          <strong>Enviar a BMS</strong><br />
+          <small style={{ color: "var(--suave)" }}>{enLinea ? "Manda lo capturado en este estudio" : "Necesitas señal para enviar"}</small>
+        </span>
+      <button onClick={() => void enviar()} disabled={enviando || !enLinea}>
+        {enviando ? "Enviando…" : "Enviar"}
       </button>
-      {!navigator.onLine && <small>Necesitas señal para enviar a BMS.</small>}
-      {error && <p className="error">{error}</p>}
-      {resumen && (
-        <div className="resumen-bms">
-         <p>
-            Nuevos: <b>{resumen.creados}</b> · Corregidos: <b>{resumen.corregidos}</b> · Ya iguales: <b>{resumen.iguales}</b>
-            {resumen.respetados_bms > 0 && <> · Respetados (cambiados en BMS): <b>{resumen.respetados_bms}</b></>}
-            {(resumen.fotos_enviadas ?? 0) > 0 && <> · Fotos: <b>{resumen.fotos_enviadas}</b></>}
-          </p>
-          {resumen.pendientes > 0 && <p className="error">Quedaron {resumen.pendientes} sin enviar. Vuelve a presionar.</p>}
-          {resumen.errores.length > 0 && (
-            <details>
-              <summary className="error">{resumen.errores.length} con error</summary>
-              <ul>{resumen.errores.map((e, i) => <li key={i}>{e.obs_unit_id ?? ""} {e.variable ?? ""}: {e.mensaje}</li>)}</ul>
-            </details>
-          )}
-        </div>
-      )}
+    </div>
+    {error && <p className="error">{error}</p>}
+    {resumen && (
+      <div className="resumen-bms">
+        <p>
+          Nuevos: <b>{resumen.creados}</b><br />
+          Corregidos: <b>{resumen.corregidos}</b><br />
+          Ya iguales: <b>{resumen.iguales}</b>
+          {resumen.respetados_bms > 0 && <><br />Respetados (cambiados en BMS): <b>{resumen.respetados_bms}</b></>}
+          {(resumen.fotos_enviadas ?? 0) > 0 && <><br />Fotos: <b>{resumen.fotos_enviadas}</b></>}
+        </p>
+        {resumen.pendientes > 0 && <p className="error">Quedaron {resumen.pendientes} sin enviar. Vuelve a presionar.</p>}
+        {resumen.errores.length > 0 && (
+          <details>
+            <summary className="error">{resumen.errores.length} con error</summary>
+            <ul>{resumen.errores.map((e, i) => <li key={i}>{e.obs_unit_id ?? ""} {e.variable ?? ""}: {e.mensaje}</li>)}</ul>
+          </details>
+        )}
+      </div>
+    )}
     </div>
   );
-}
+  
