@@ -40,13 +40,13 @@ export default function FotoVariable({ study_dbid, obs_unit_id, variable }:
   return (
     <div className="tarjeta campo">
       <div className="titulo">
-        <strong>📷 {variable.variable_name}</strong>
-        <small>{fotos.length ? `${fotos.length} foto(s)` : "sin foto"}</small>
+        <strong>{variable.variable_name}</strong>
+        <small>{fotos.length ? `${fotos.length} foto(s)` : "Sin foto"}</small>
       </div>
       <div className="miniaturas">
         {fotos.map((f) => <Miniatura key={f.id} imagen={f.imagen} subida={f.estado === "subida"} />)}
         <label className="boton-foto">
-          {procesando ? "…" : "📷 Foto"}
+          {procesando ? "…" : "📷 Tomar foto"}
           <input type="file" accept="image/*" capture="environment" hidden disabled={procesando}
             onChange={(e) => { void agregarFoto(e.target.files?.[0]); e.target.value = ""; }} />
         </label>
@@ -57,10 +57,10 @@ export default function FotoVariable({ study_dbid, obs_unit_id, variable }:
 }
 
 // Muestra la foto mientras está en el teléfono; una vez subida, solo un ✓.
-export function  Miniatura({ imagen, subida }: { imagen: Blob | null; subida: boolean}) {
+export function Miniatura({ imagen, subida }: { imagen: Blob | null; subida: boolean }) {
   const url = useMemo(() => (imagen ? URL.createObjectURL(imagen) : null), [imagen]);
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
-  if (!url) return <div className="miniatura subida">✓ Subida</div>;
-  return <img className="miniatura" src={url} alt="foto de la parcela" style={{ opacity: subida ? 1 : 0.7 }} />; 
+  if (!url) return <div className="miniatura subida">✓ subida</div>;
+  return <img className="miniatura" src={url} alt="foto de la parcela" style={{ opacity: subida ? 1 : 0.7 }} />;
 }
     
